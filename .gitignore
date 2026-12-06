@@ -4,3 +4,5 @@ dist
 .env.local
 src/content/question-sets/*.json
 supabase
+ADMIN_TRACKING_PLAN.md
+WIREFRAME.md

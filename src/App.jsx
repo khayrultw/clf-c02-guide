@@ -2,6 +2,7 @@ import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { lazy, Suspense, useEffect } from 'react'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
+import ThemeToggle from './components/ThemeToggle'
 
 const CollectionPage = lazy(() => import('./pages/CollectionPage'))
 const DocumentPage = lazy(() => import('./pages/DocumentPage'))
@@ -110,6 +111,7 @@ export default function App() {
           {user && <NavLink to="/dashboard" onClick={(event) => guardedLinkClick(event, '/dashboard')}>Dashboard</NavLink>}
           {user && role === 'admin' && <NavLink to="/admin" onClick={(event) => guardedLinkClick(event, '/admin')}>Admin</NavLink>}
         </nav>
+        <ThemeToggle />
         {isConfigured && (
           user
             ? <button
